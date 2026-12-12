@@ -5,12 +5,9 @@ import kryptos/xdh
 import unitest
 
 pub fn main() -> Nil {
-  unitest.run(
-    unitest.Options(
-      ..unitest.default_options(),
-      execution_mode: unitest.RunParallelAuto,
-    ),
-  )
+  unitest.defaults()
+  |> unitest.auto_workers
+  |> unitest.run
 }
 
 pub fn error_message_parse_error_test() {
